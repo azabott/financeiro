@@ -1,7 +1,9 @@
 import { GoogleGenAI } from "@google/genai";
 import { Transaction } from "../types";
 
-const apiKey = process.env.API_KEY; // Environment variable check logic handled in usage
+// Safety check for process.env to avoid crashes in browser environments without polyfills
+const apiKey = (typeof process !== 'undefined' && process.env) ? process.env.API_KEY : '';
+
 const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
 export const getFinancialAdvice = async (transactions: Transaction[]): Promise<string> => {
@@ -9,7 +11,7 @@ export const getFinancialAdvice = async (transactions: Transaction[]): Promise<s
     return "API Key não configurada. Por favor, configure a chave da API para receber insights.";
   }
 
-  // Filter last 20 transactions to avoid token limits on large datasets for this demo
+  // Filter last 30 transactions
   const recentTransactions = transactions
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 30);

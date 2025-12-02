@@ -11,14 +11,10 @@ interface TransactionChartsProps {
 
 const TransactionCharts: React.FC<TransactionChartsProps> = ({ transactions }) => {
   
-  // Process data for Bar Chart (Income vs Expense per day)
   const chartData = useMemo(() => {
     const dataMap: { [key: string]: { date: string; income: number; expense: number } } = {};
-    
-    // Sort chronologically
     const sorted = [...transactions].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
     
-    // Show last 7 days or similar range logic, keeping simple for now
     sorted.forEach(t => {
       const dateKey = new Date(t.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
       if (!dataMap[dateKey]) {
@@ -34,7 +30,6 @@ const TransactionCharts: React.FC<TransactionChartsProps> = ({ transactions }) =
     return Object.values(dataMap);
   }, [transactions]);
 
-  // Process data for Pie Chart (Expenses by Category)
   const pieData = useMemo(() => {
     const categoryMap: { [key: string]: number } = {};
     transactions.filter(t => t.type === 'expense').forEach(t => {

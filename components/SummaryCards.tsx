@@ -24,7 +24,6 @@ const SummaryCards: React.FC<SummaryCardsProps> = ({ stats }) => {
         <div className="w-12 h-12 rounded-full border-2 border-white/30 flex items-center justify-center relative z-10 bg-white/10">
           <ArrowUpIcon className="w-6 h-6 text-white" />
         </div>
-        {/* Decorative circle */}
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white opacity-10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
       </div>
 
@@ -39,7 +38,6 @@ const SummaryCards: React.FC<SummaryCardsProps> = ({ stats }) => {
         <div className="w-12 h-12 rounded-full border-2 border-white/30 flex items-center justify-center relative z-10 bg-white/10">
           <ArrowDownIcon className="w-6 h-6 text-white" />
         </div>
-         {/* Decorative circle */}
          <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white opacity-10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
       </div>
 
@@ -54,7 +52,6 @@ const SummaryCards: React.FC<SummaryCardsProps> = ({ stats }) => {
         <div className="w-12 h-12 rounded-full border-2 border-white/30 flex items-center justify-center relative z-10 bg-white/10">
           <WalletIcon className="w-6 h-6 text-white" />
         </div>
-         {/* Decorative circle */}
          <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white opacity-10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
       </div>
     </div>

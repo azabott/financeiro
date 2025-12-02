@@ -7,15 +7,18 @@ import TransactionCharts from './components/TransactionCharts';
 import AIInsight from './components/AIInsight';
 import { WalletIcon } from '@heroicons/react/24/solid';
 
-// Simple UUID generator
 const generateId = () => {
     return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
 };
 
 const App: React.FC = () => {
   const [transactions, setTransactions] = useState<Transaction[]>(() => {
-    const saved = localStorage.getItem('finanflow_transactions');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('finanflow_transactions');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
   });
 
   useEffect(() => {
@@ -77,12 +80,12 @@ const App: React.FC = () => {
         <TransactionCharts transactions={transactions} />
 
         {/* Transaction Form (Full Width) */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div className="w-full bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
             <TransactionForm onAddTransaction={addTransaction} />
         </div>
 
         {/* Transaction List (Full Width) */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div className="w-full bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
              <TransactionList transactions={transactions} onDelete={deleteTransaction} />
         </div>
 

@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import './index.css'; // This is conceptual, as we aren't creating css files, but good practice for imports
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

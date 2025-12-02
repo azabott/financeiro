@@ -25,11 +25,8 @@ const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransaction }) =
       date,
     });
 
-    // Reset form
     setDescription('');
     setAmount('');
-    // Keep last type or reset? Let's keep type for convenience or reset to expense.
-    // setType('expense'); 
     setCategory(CATEGORIES[0]);
     setDate(new Date().toISOString().split('T')[0]);
   };
